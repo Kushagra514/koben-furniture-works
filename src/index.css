@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-plaster: #F6F7F5;
+    --bg-slate: #EEF0EC;
+    --ink-primary: #1A1F1C;
+    --ink-secondary: #525A54;
+    --border-join: #DCE0DA;
+    --accent-cobalt: #234B6E;
+    --accent-cobalt-dark: #193752;
+    --status-moss: #2C5E43;
+  }
+
+  html {
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-plaster);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Clear, accessible keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid var(--accent-cobalt);
+    outline-offset: 2px;
+  }
+}
+
+.font-editorial {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+/* Subtle single-moment hotspot pulse for active architectural pin */
+@keyframes pin-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.pin-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 1.5px solid #FFFFFF;
+  animation: pin-ring 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}
